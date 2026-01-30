@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>佛山市住房保障和房产信息网</title>
+    <meta name="keywords" content="佛山市住房保障和房产信息网,佛山房地产网,佛山市住房保障和房产信息网,佛山房地产公共服务平台,佛山买房,佛山租房,佛山二手房,佛山房产,佛山楼盘">
+    <meta name="description" content="佛山市住房保障和房产信息网(https://fsfc.fszj.foshan.gov.cn/)是专业的佛山房产信息网，网站提供权威、即时、准确的商品房、二手房交易数据，发布房产资讯、房产政策等内容，是老百姓买房、卖房的重要参考网站。">
+    <meta content="yes" name="apple-mobile-web-app-capable">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta content="black" name="apple-mobile-web-app-status-bar-style">
+    <meta name="full-screen" content="yes">
+    <meta name="x5-fullscreen" content="true">
+    <script src="/static/js/ie7ie8.js?20260130114629"></script>
+    <script src="/static/js/echarts.js?20260130114629"></script>
+    <link rel="stylesheet" href="/static/css/main.css?20260130114629_1">
+    <style>
+
+        /*html,body{*/
+        /*    -webkit-filter: grayscale(100%);*/
+        /*    -moz-filter: grayscale(100%);*/
+        /*    -ms-filter: grayscale(100%);*/
+        /*    -o-filter: grayscale(100%);*/
+        /*    filter: grayscale(100%);*/
+        /*    !*filter: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><filter id='grayscale'><feColorMatrix type='matrix' values='0.3333 0.3333 0.3333 0 0 0.3333 0.3333 0.3333 0 0 0.3333 0.3333 0.3333 0 0 0 0 0 1 0'/></filter></svg>#grayscale");*!*/
+        /*    filter: progid: DXImageTransform.Microsoft.BasicImage(grayscale=1);*/
+        /*    filter: gray;*/
+        /*}*/
+
+        .innerback1_new {
+            background-image: url(/images/innerback1_new.png);
+        }
+        .innerback2_new {
+            background-image: url(/images/innerback2_new.png);
+        }
+        .innerback3_gray {
+            background-image: url(/images/innerback3_light.png);
+        }
+        .innerback4_gray {
+            background-image: url(/images/innerback4_light.png);
+        }
+        .font_gray a {
+            color: #adadad;
+        }
+        .font_gray li:hover {
+            background: rgb(204, 214, 221) !important;
+        }
+        .foshan-index-data-pack .data-box .data-box-center .info-modal .info-modal-name {
+            width: 185px;
+        }
+        /*.foshan-index-data-pack .data-box .data-box-center .table-bottom {*/
+        /*    padding: 8px 8px;*/
+        /*}*/
+        /*.foshan-index-data-pack .data-box .data-box-center .table-bottom .check-type {*/
+        /*    margin-bottom: 5px;*/
+        /*}*/
+        /*.foshan-index-data-pack .data-box .data-box-center .table-bottom .check-type .division {*/
+        /*    margin: 3px 10px 0;*/
+        /*}*/
+        /*.foshan-index-data-pack .data-box .data-box-center .table-bottom .check-type .typeCur {*/
+        /*    background: linear-gradient(0deg,#2468ff 0,#0cf 100%);*/
+        /*}*/
+        /*.foshan-index-data-pack .data-box .data-box-center .table-bottom .check-type .houseType1 {*/
+        /*    padding: 5px 10px;*/
+        /*}*/
+    </style>
+</head>
+<body ondragstart="return false">
+
+<style>
+    .foshan-top-menu-index .inner .item {
+        width: 200px;
+    }
+    .foshan-top-menu-index .inner .item img {
+        margin-bottom: 3px;
+    }
+    .foshan-top-menu .inner .item {
+        width: 200px;
+    }
+    .foshan-top-menu .inner .item img {
+        margin-bottom: 3px;
+    }
+</style>
+<script src="/lib/jquery/jquery-1.9.2.min.js"></script>
+    <div class="foshan-top-title">
+        <div class="info-box info-search"><img id="foshan-logo-top" style="margin-left: -60px;" src="/static/images/foshan/foShanLogo.png">
+            <div class="search-wrap input_martop martop4">
+                <div class="weather">今天是2026年01月30日，星期五</div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="foshan-top-menu-index">
+        <ul class="inner">
+<li class="item cur"><a href="/"><img id="logo" src="/static/images/foshan/home-logo-white.png"><span>首页</span></a></li>
+<li class="item"><a href="/myCenter/"><img id="logo" src="/images/foshan/zxjj-logo.png"><span>中心简介</span></a></li>
+<li class="item"><a href="/banshi/"><img id="logo" src="/static/images/foshan/bsdt-logo.png"><span>办事大厅</span></a></li>
+<li class="item"><a href="https://fwjy.fszj.foshan.gov.cn/foshan/home/#/" target="_blank"><img id="logo" src="/static/images/foshan/zzcx-logo.png"><span>资质诚信</span></a></li>
+<li class="item"><a href="/tzgg/140/sort0/"><img id="logo" src="/images/foshan/tzgg-logo.png"><span>通知公告</span></a></li>
+<li class="item"><a href="/zixun/3/sort0/"><img id="logo" src="/static/images/foshan/zwxx-logo.png"><span>政策法规</span></a></li>
+        </ul>
+    </div>
+
+<script>
+    $(function () {
+        const list = [
+            {
+                txt:'首页',
+                imgUrl:'/static/images/foshan/home-logo.png',
+                imgUrlW:'/static/images/foshan/home-logo-white.png',
+            },
+            {
+                txt: '中心简介',
+                imgUrl: '/images/foshan/zxjj-logo.png',
+                imgUrlW: '/images/foshan/zxjj-logo-white.png',
+            },
+            {
+                txt: '办事大厅',
+                imgUrl: '/static/images/foshan/bsdt-logo.png',
+                imgUrlW: '/static/images/foshan/bsdt-logo-white.png',
+            },
+            {
+                txt: '资质诚信',
+                imgUrl: '/static/images/foshan/zzcx-logo.png',
+                imgUrlW: '/static/images/foshan/zzcx-logo-white.png',
+            },
+            {
+                txt: '通知公告',
+                imgUrl: '/images/foshan/tzgg-logo.png',
+                imgUrlW: '/images/foshan/tzgg-logo-white.png',
+            },
+            {
+                txt: '政策法规',
+                imgUrl: '/static/images/foshan/zwxx-logo.png',
+                imgUrlW: '/static/images/foshan/zwxx-logo-white.png',
+            }
+        ];
+
+        $('.foshan-top-menu-index .inner li').mouseover(function () {
+            if (!$(this).hasClass('cur')) {
+                let data = list[$(this).index()];
+                $(this).children('a').children('#logo').attr('src', data.imgUrlW);
+            }
+        });
+
+        $('.foshan-top-menu-index .inner li').mouseout(function () {
+            if (!$(this).hasClass('cur')) {
+                let data = list[$(this).index()];
+                $(this).children('a').children('#logo').attr('src', data.imgUrl);
+            }
+        });
+
+        $('.foshan-top-menu .inner li').mouseover(function () {
+            if (!$(this).hasClass('cur')) {
+                let data = list[$(this).index()]
+                $(this).children('a').children('#logo').attr('src', data.imgUrlW)
+            }
+        });
+
+        $('.foshan-top-menu .inner li').mouseout(function () {
+            if (!$(this).hasClass('cur')) {
+                let data = list[$(this).index()]
+                $(this).children('a').children('#logo').attr('src', data.imgUrl)
+            }
+        });
+
+        // $('#floorsearch').click(function () {
+        //     floor_search()
+        // })
+
+        $('.btn-search').click(function () {
+            floor_search();
+        });
+        function floor_search() {
+
+            var keyword = $("#floorsearchkeyword").val();
+            var url = $("#floorsearchkeyword").data("url");
+            if (keyword == undefined || keyword == null || keyword == "") {
+                //alert("请输入您要查找的项目名、推广名");
+                window.location.href = url;
+            } else {
+                if (url == "/loupan/s/" || url == "/zlgl/bzf/" || url == "/zlgl/kxfy/s/") {
+                    window.location.href = url+"k"+encodeURI(encodeURI(keyword))+"/"
+                } else if (url.indexOf("/loupan/s/")==0 && url.length>10 && url[url.length-1]=="/") {
+                    window.location.href = url.substring(0, url.length-1)+"_k"+encodeURI(encodeURI(keyword))+"/";
+                }else if(url.indexOf('/login/userCollect/')==0){
+                    window.location.href =  url.substring(0, url.length-1) + "_p1_k" + encodeURI(encodeURI(keyword)) + "/"
+                }else if(url == "/zfbz/houseSource/"){
+                    window.open(url+"k"+encodeURI(encodeURI(keyword))+"/", "_blank");
+                }else if(url == "/zfbz/zixun/147/"){
+                    window.open(url+"p1_k"+encodeURI(encodeURI(keyword))+"/", "_blank");
+                }else if(url == "/wygl/zixun/3/"){
+                    window.open(url+"p1_k"+encodeURI(encodeURI(keyword))+"/", "_blank");
+                }
+            }
+        }
+
+        $.ajax({
+            type: "get",
+            url: "/login/isLogin.do",
+            cache: false,
+            async: false,
+            success: function (data) {
+                if (data == undefined ||  data == null || data == '' || data == 'undefined' || data == 'null') {
+                    $("#logout_btn").hide();
+                    $("#login_btn").html("登录");
+                    $("#isLogin").val(0);
+                } else {
+                    $("#login_btn").html(data.nameEncode);
+                    $("#logout_btn").show();
+                    $("#isLogin").val(1);
+                }
+            },
+            error: function (data) {
+                // console.log(data)
+            }
+        });
+    })
+
+    //ul下li的点击事件
+    $('ul').on('click', 'li', function () {
+
+        let val = $(this).text();
+        if(val == '新建商品房'){
+            //为id为floorsearchkeyword的元素添加data-url属性
+            $('#floorsearchkeyword').attr('data-url', '/loupan/s/');
+        }else if(val == '存量房'){
+            $('#floorsearchkeyword').attr('data-url', '/loupan/s/');
+        }else if(val == '保租房'){
+            $('#floorsearchkeyword').attr('data-url', 'zlgl/bzf/');
+        }else if(val == '可信房源'){
+            $('#floorsearchkeyword').attr('data-url', '/zlgl/kxfy/s/');
+        }
+    });
+
+    function userCurrent() {
+        var isLogin = $("#isLogin").val();
+        if(isLogin == '0') {
+            var loginToUrl = window.location.href;
+            window.location.href = "/login/userCurrent.do?loginToUrl="+encodeURIComponent(loginToUrl);
+        } else {
+            $.ajax({
+                type: "get",
+                url: "/login/userCurrent.do",
+                cache: false,
+                async: false,
+                success: function (data) {
+                    if (data != null) {
+                        $("#login_btn").html(data.nameEncode);
+                        $("#logout_btn").show();
+
+                        // $("#userCurrent").show();
+                        window.open("/login/userCollect/", "_blank")
+                    } else {
+                        alert("获取用户信息失败，请退出重新登录");
+                    }
+                },
+                error: function (data) {
+                    // console.log(data)
+                    alert("获取用户信息失败，请退出重新登录");
+                }
+            });
+        }
+    }
+
+    $('#userBack').on('click', function () {
+        $('#userCurrent').hide();
+    });
+
+    function logout() {
+        var logoutToUrl = window.location.href;
+        window.location.href = "/login/logout.do?logoutToUrl="+encodeURIComponent(logoutToUrl);
+    }
+</script>
+<div class="foshan-index-data-pack">
+    <div class="data-box">
+        <div class="data-box-left">
+
+            <div class="table-left">
+                <div class="table-title">公租房审核结果公示</div>
+                <table>
+                    <thead>
+                    <tr>
+                        <th>区域</th>
+                        <th>镇（街道）</th>
+                        <th>申请人</th>
+                        <th>审核状态</th>
+                    </tr>
+                    </thead>
+                </table>
+                <div class="table-scroll">
+                    <table class="scroll-animate2">
+                        <tbody id="table-2">
+                            <tr id="0">
+                                <td>南海区</td>
+                                <td>桂城街道</td>
+                                <td>刘秀玲</td>
+                                <td>通过</td>
+                            </tr>
+                            <tr id="0">
+                                <td>南海区</td>
+                                <td>桂城街道</td>
+                                <td>王浩东</td>
+                                <td>通过</td>
+                            </tr>
+                            <tr id="0">
+                                <td>南海区</td>
+                                <td>桂城街道</td>
+                                <td>马志航</td>
+                                <td>通过</td>
+                            </tr>
+                            <tr id="0">
+                                <td>南海区</td>
+                                <td>桂城街道</td>
+                                <td>钟声扬</td>
+                                <td>通过</td>
+                            </tr>
+                            <tr id="0">
+                                <td>南海区</td>
+                                <td>大沥镇</td>
+                                <td>叶瑞麟</td>
+                                <td>通过</td>
+                            </tr>
+                            <tr id="0">
+                                <td>高明区</td>
+                                <td>明城镇</td>
+                                <td>梁雪霞</td>
+                                <td>通过</td>
+                            </tr>
+                            <tr id="0">
+                                <td>高明区</td>
+                                <td>更合镇</td>
+                                <td>李伟雄</td>
+                                <td>通过</td>
+                            </tr>
+                            <tr id="0">
+                                <td>南海区</td>
+                                <td>九江镇</td>
+                                <td>冯发铝</td>
+                                <td>通过</td>
+                            </tr>
+                            <tr id="0">
+                                <td>南海区</td>
+                                <td>桂城街道</td>
+                                <td>陆龙竞</td>
+                                <td>通过</td>
+                            </tr>
+                            <tr id="0">
+                                <td>南海区</td>
+                                <td>桂城街道</td>
+                                <td>冯悦</td>
+                                <td>通过</td>
+                            </tr>
+                            <tr id="0">
+                                <td>南海区</td>
+                                <td>桂城街道</td>
+                                <td>汪丽艳</td>
+                                <td>不通过</td>
+                            </tr>
+                            <tr id="0">
+                                <td>禅城区</td>
+                                <td>石湾街道</td>
+                                <td>陈伟标</td>
+                                <td>通过</td>
+                            </tr>
+                            <tr id="0">
+                                <td>南海区</td>
+                                <td>桂城街道</td>
+                                <td>房立新</td>
+                                <td>通过</td>
+                            </tr>
+                            <tr id="0">
+                                <td>南海区</td>
+                                <td>狮山镇</td>
+                                <td>吴惠芳</td>
+                                <td>通过</td>
+                            </tr>
+                            <tr id="0">
+                                <td>南海区</td>
+                                <td>大沥镇</td>
+                                <td>李作尧</td>
+                                <td>通过</td>
+                            </tr>
+                            <tr id="0">
+                                <td>南海区</td>
+                                <td>九江镇</td>
+                                <td>曾运年</td>
+                                <td>通过</td>
+                            </tr>
+                            <tr id="0">
+                                <td>南海区</td>
+                                <td>桂城街道</td>
+                                <td>杨东旭</td>
+                                <td>通过</td>
+                            </tr>
+                            <tr id="0">
+                                <td>南海区</td>
+                                <td>桂城街道</td>
+                                <td>刘招</td>
+                                <td>通过</td>
+                            </tr>
+                            <tr id="0">
+                                <td>南海区</td>
+                                <td>桂城街道</td>
+                                <td>宁红成</td>
+                                <td>通过</td>
+                            </tr>
+                            <tr id="0">
+                                <td>南海区</td>
+                                <td>桂城街道</td>
+                                <td>陈谏茵</td>
+                                <td>通过</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="table-left">
+                <div class="table-title">租赁补贴审核结果公示</div>
+                <table>
+                    <thead>
+                    <tr>
+                        <th>区域</th>
+                        <th>镇（街道）</th>
+                        <th>申请人</th>
+                        <th>审核状态</th>
+                    </tr>
+                    </thead>
+                </table>
+                <div class="table-scroll">
+                    <table class="scroll-animate1">
+                        <tbody id="table-1">
+                            <tr id="0">
+                                <td>禅城区</td>
+                                <td>石湾街道</td>
+                                <td>张泳钊</td>
+                                <td>通过</td>
+                            </tr>
+                            <tr id="0">
+                                <td>禅城区</td>
+                                <td>石湾街道</td>
+                                <td>李世达</td>
+                                <td>通过</td>
+                            </tr>
+                            <tr id="0">
+                                <td>禅城区</td>
+                                <td>石湾街道</td>
+                                <td>张军桂</td>
+                                <td>通过</td>
+                            </tr>
+                            <tr id="0">
+                                <td>禅城区</td>
+                                <td>祖庙街道</td>
+                                <td>曾慧娟</td>
+                                <td>通过</td>
+                            </tr>
+                            <tr id="0">
+                                <td>禅城区</td>
+                                <td>石湾街道</td>
+                                <td>陈康</td>
+                                <td>通过</td>
+                            </tr>
+                            <tr id="0">
+                                <td>禅城区</td>
+                                <td>石湾街道</td>
+                                <td>梁顺金</td>
+                                <td>通过</td>
+                            </tr>
+                            <tr id="0">
+                                <td>禅城区</td>
+                                <td>石湾街道</td>
+                                <td>欧镇勇</td>
+                                <td>通过</td>
+                            </tr>
+                            <tr id="0">
+                                <td>禅城区</td>
+                                <td>张槎街道</td>
+                                <td>唐爱琼</td>
+                                <td>通过</td>
+                            </tr>
+                            <tr id="0">
+                                <td>禅城区</td>
+                                <td>张槎街道</td>
+                                <td>庞仙玲</td>
+                                <td>通过</td>
+                            </tr>
+                            <tr id="0">
+                                <td>禅城区</td>
+                                <td>张槎街道</td>
+                                <td>魏丽艳</td>
+                                <td>通过</td>
+                            </tr>
+                            <tr id="0">
+                                <td>禅城区</td>
+                                <td>祖庙街道</td>
+                                <td>黎维帮</td>
+                                <td>不通过</td>
+                            </tr>
+                            <tr id="0">
+                                <td>禅城区</td>
+                                <td>祖庙街道</td>
+                                <td>李婉华</td>
+                                <td>通过</td>
+                            </tr>
+                            <tr id="0">
+                                <td>禅城区</td>
+                                <td>祖庙街道</td>
+                                <td>张晓梅</td>
+                                <td>通过</td>
+                            </tr>
+                            <tr id="0">
+                                <td>禅城区</td>
+                                <td>祖庙街道</td>
+                                <td>张哲彦</td>
+                                <td>通过</td>
+                            </tr>
+                            <tr id="0">
+                                <td>禅城区</td>
+                                <td>祖庙街道</td>
+                                <td>温信超</td>
+                                <td>不通过</td>
+                            </tr>
+                            <tr id="0">
+                                <td>禅城区</td>
+                                <td>祖庙街道</td>
+                                <td>陈小敏</td>
+                                <td>通过</td>
+                            </tr>
+                            <tr id="0">
+                                <td>禅城区</td>
+                                <td>祖庙街道</td>
+                                <td>梁幸儿</td>
+                                <td>通过</td>
+                            </tr>
+                            <tr id="0">
+                                <td>禅城区</td>
+                                <td>祖庙街道</td>
+                                <td>梁雪娟</td>
+                                <td>通过</td>
+                            </tr>
+                            <tr id="0">
+                                <td>禅城区</td>
+                                <td>张槎街道</td>
+                                <td>梁亚弟</td>
+                                <td>通过</td>
+                            </tr>
+                            <tr id="0">
+                                <td>禅城区</td>
+                                <td>祖庙街道</td>
+                                <td>伍玲</td>
+                                <td>通过</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div style="clear: both"></div>
+        </div>
+        <div class="data-box-center">
+            <div class="echarts-map">
+                <div id="foshanMap" style="position:relative;"></div>
+            </div>
+            <div class="check-area">
+                <div class="check unChecked">全市</div>
+                <ul id="change_area">
+                    <li class="cur" value="0">全市</li>
+                        <li value="4" >禅城区</li>
+                        <li value="7" >南海区</li>
+                        <li value="10" >顺德区</li>
+                        <li value="19" >高明区</li>
+                        <li value="13" >三水区</li>
+                </ul>
+            </div>
+            <div class="check-bottom">
+                <div class="bottom1 tzggType bottomCur">通知公告</div>
+                <div class="bottom1 zfbzType">住房保障</div>
+                <div class="bottom1 fcjyType">房产交易</div>
+            </div>
+                <div class="info-modal modal3">
+                    <div class="info-modal-name">禅城区</div>
+                    <div class="modal-info1">
+                        <div class="t1">新建商品房成交量: 39</div>
+                        <div class="t1">存量房成交量: 50</div>
+                    </div>
+                    <div class="modal-info2">
+                        <div class="t1">公租房审核通过名单</div>
+                        <div class="t1">当月新增：42</div>
+                        <div class="t1">租赁补贴审核通过名单</div>
+                        <div class="t1">当月新增：89</div>
+                    </div>
+                </div>
+                <div class="info-modal modal2">
+                    <div class="info-modal-name">南海区</div>
+                    <div class="modal-info1">
+                        <div class="t1">新建商品房成交量: 69</div>
+                        <div class="t1">存量房成交量: 109</div>
+                    </div>
+                    <div class="modal-info2">
+                        <div class="t1">公租房审核通过名单</div>
+                        <div class="t1">当月新增：51</div>
+                        <div class="t1">租赁补贴审核通过名单</div>
+                        <div class="t1">当月新增：3</div>
+                    </div>
+                </div>
+                <div class="info-modal modal5">
+                    <div class="info-modal-name">顺德区</div>
+                    <div class="modal-info1">
+                        <div class="t1">新建商品房成交量: 186</div>
+                        <div class="t1">存量房成交量: 103</div>
+                    </div>
+                    <div class="modal-info2">
+                        <div class="t1">公租房审核通过名单</div>
+                        <div class="t1">当月新增：44</div>
+                        <div class="t1">租赁补贴审核通过名单</div>
+                        <div class="t1">当月新增：47</div>
+                    </div>
+                </div>
+                <div class="info-modal modal4">
+                    <div class="info-modal-name">高明区</div>
+                    <div class="modal-info1">
+                        <div class="t1">新建商品房成交量: 5</div>
+                        <div class="t1">存量房成交量: 18</div>
+                    </div>
+                    <div class="modal-info2">
+                        <div class="t1">公租房审核通过名单</div>
+                        <div class="t1">当月新增：2</div>
+                        <div class="t1">租赁补贴审核通过名单</div>
+                        <div class="t1">当月新增：0</div>
+                    </div>
+                </div>
+                <div class="info-modal modal1">
+                    <div class="info-modal-name">三水区</div>
+                    <div class="modal-info1">
+                        <div class="t1">新建商品房成交量: 18</div>
+                        <div class="t1">存量房成交量: 31</div>
+                    </div>
+                    <div class="modal-info2">
+                        <div class="t1">公租房审核通过名单</div>
+                        <div class="t1">当月新增：0</div>
+                        <div class="t1">租赁补贴审核通过名单</div>
+                        <div class="t1">当月新增：0</div>
+                    </div>
+                </div>
+
+            <div class="table-bottom">
+                <div class="check-type">
+                    <div class="houseType1 typeCur" houseType="1">新建商品房成交量</div>
+                    <div class="division"></div>
+                    <div class="houseType1" houseType="0">存量房成交量</div>
+                    <div class="time">2026/01/29数据</div>
+                </div>
+                <table>
+                    <thead>
+                    <tr style="border-bottom: 2px solid #ffffff0f;">
+                        <th class="setdashed" colspan="2">商品房</th>
+                        <th class="setdashed" colspan="2">商品住房</th>
+                        <th colspan="2">非商品住房</th>
+                    </tr>
+                    <tr>
+                        <th>套数(套)</th>
+                        <th class="setdashed">面积(㎡)</th>
+                        <th>套数(套)</th>
+                        <th class="setdashed">面积(㎡)</th>
+                        <th>套数(套)</th>
+                        <th>面积</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                                <tr house_type="0" area_id="0">
+                                    <td>311</td>
+                                    <td class="setdashed">29068.42</td>
+                                    <td>217</td>
+                                    <td class="setdashed">25477.28</td>
+                                    <td>94</td>
+                                    <td>3591.14</td>
+                                </tr>
+                                <tr house_type="1" area_id="0">
+                                    <td>317</td>
+                                    <td class="setdashed">30593.71</td>
+                                    <td>167</td>
+                                    <td class="setdashed">17674.01</td>
+                                    <td>150</td>
+                                    <td>12919.7</td>
+                                </tr>
+                                <tr house_type="0" area_id="4">
+                                    <td>50</td>
+                                    <td class="setdashed">4068.73</td>
+                                    <td>33</td>
+                                    <td class="setdashed">3621.41</td>
+                                    <td>17</td>
+                                    <td>447.32</td>
+                                </tr>
+                                <tr house_type="1" area_id="4">
+                                    <td>39</td>
+                                    <td class="setdashed">3044</td>
+                                    <td>14</td>
+                                    <td class="setdashed">1695.2</td>
+                                    <td>25</td>
+                                    <td>1348.8</td>
+                                </tr>
+                                <tr house_type="1" area_id="7">
+                                    <td>69</td>
+                                    <td class="setdashed">9261.25</td>
+                                    <td>15</td>
+                                    <td class="setdashed">2066.81</td>
+                                    <td>54</td>
+                                    <td>7194.44</td>
+                                </tr>
+                                <tr house_type="0" area_id="7">
+                                    <td>109</td>
+                                    <td class="setdashed">9389.51</td>
+                                    <td>72</td>
+                                    <td class="setdashed">7778.41</td>
+                                    <td>37</td>
+                                    <td>1611.1</td>
+                                </tr>
+                                <tr house_type="1" area_id="10">
+                                    <td>186</td>
+                                    <td class="setdashed">16088.79</td>
+                                    <td>122</td>
+                                    <td class="setdashed">11986.21</td>
+                                    <td>64</td>
+                                    <td>4102.58</td>
+                                </tr>
+                                <tr house_type="0" area_id="10">
+                                    <td>103</td>
+                                    <td class="setdashed">10690.14</td>
+                                    <td>73</td>
+                                    <td class="setdashed">9700.07</td>
+                                    <td>30</td>
+                                    <td>990.07</td>
+                                </tr>
+                                <tr house_type="1" area_id="13">
+                                    <td>18</td>
+                                    <td class="setdashed">1896.5</td>
+                                    <td>15</td>
+                                    <td class="setdashed">1816.04</td>
+                                    <td>3</td>
+                                    <td>80.46</td>
+                                </tr>
+                                <tr house_type="0" area_id="13">
+                                    <td>31</td>
+                                    <td class="setdashed">3536.43</td>
+                                    <td>25</td>
+                                    <td class="setdashed">3168.21</td>
+                                    <td>6</td>
+                                    <td>368.22</td>
+                                </tr>
+                                <tr house_type="1" area_id="19">
+                                    <td>5</td>
+                                    <td class="setdashed">303.17</td>
+                                    <td>1</td>
+                                    <td class="setdashed">109.75</td>
+                                    <td>4</td>
+                                    <td>193.42</td>
+                                </tr>
+                                <tr house_type="0" area_id="19">
+                                    <td>18</td>
+                                    <td class="setdashed">1383.61</td>
+                                    <td>14</td>
+                                    <td class="setdashed">1209.18</td>
+                                    <td>4</td>
+                                    <td>174.43</td>
+                                </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-bottom2" style="position: absolute;">
+                <div class="check-type">
+                    <div class="houseType">通知公告</div><a class="more" href="tzgg/140/sort0/">更多>></a>
+                </div>
+                <div class="content">
+                    <a class="info clearfix" href="/tzgg/63606.html">
+                        <div class="title"><span class="topping">置顶</span>关于印发《佛山市存量房交易资金监管协议（示范文本）》的通知</div>
+                        <div class="time">2026/01/13</div>
+                    </a>
+                    <a class="info clearfix" href="/tzgg/63604.html">
+                        <div class="title"><span class="topping">置顶</span>关于对房地产行业企业信用分值进行重置以及询异有关事项的通知</div>
+                        <div class="time">2025/12/26</div>
+                    </a>
+                    <a class="info clearfix" href="/tzgg/63603.html">
+                        <div class="title"><span class="topping">置顶</span>佛山市存量房交易资金监管银行服务项目（2025~2027年）遴选结果公示</div>
+                        <div class="time">2025/12/10</div>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="data-box-right">
+            <div class="table-right">
+                <div class="table-title-con">
+                    <div class="table-title">新建商品房网签数</div>
+                    <div class="table-time">2026/01/29数据</div>
+                </div>
+                <table>
+                    <thead>
+                    <tr>
+                        <th>区域</th>
+                        <th>成交数(套)</th>
+                        <th>成交面积(㎡)</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                            <tr>
+                                <td>禅城区</td>
+                                <td>39</td>
+                                <td>3044</td>
+                            </tr>
+                            <tr>
+                                <td>南海区</td>
+                                <td>69</td>
+                                <td>9261.25</td>
+                            </tr>
+                            <tr>
+                                <td>顺德区</td>
+                                <td>186</td>
+                                <td>16088.79</td>
+                            </tr>
+                            <tr>
+                                <td>高明区</td>
+                                <td>5</td>
+                                <td>303.17</td>
+                            </tr>
+                            <tr>
+                                <td>三水区</td>
+                                <td>18</td>
+                                <td>1896.5</td>
+                            </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-right">
+                <div class="table-title-con">
+                    <div class="table-title">存量房网签数</div>
+                    <div class="table-time">2026/01/29数据</div>
+                </div>
+                <table>
+                    <thead>
+                    <tr>
+                        <th>区域</th>
+                        <th>成交数(套)</th>
+                        <th>成交面积(㎡)</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>禅城区</td>
+                            <td>50</td>
+                            <td>4068.73</td>
+                        </tr>
+                        <tr>
+                            <td>南海区</td>
+                            <td>109</td>
+                            <td>9389.51</td>
+                        </tr>
+                        <tr>
+                            <td>顺德区</td>
+                            <td>103</td>
+                            <td>10690.14</td>
+                        </tr>
+                        <tr>
+                            <td>高明区</td>
+                            <td>18</td>
+                            <td>1383.61</td>
+                        </tr>
+                        <tr>
+                            <td>三水区</td>
+                            <td>31</td>
+                            <td>3536.43</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="con-info-wrap">
+    <div class="con-wrap1">
+        <div class="innerbox innerback1_new">
+            <a class="link-box" href="/zfbz/">
+                <div class="title">住房保障</div>
+                <div class="showall">[查看全部]</div>
+            </a>
+            <div class="menu-box">
+                <ul>
+                    <li><a href="/zfbz/#name">申请结果查询</a></li>
+                    <li><a href="/zfbz/guide/156/">保障资格指引</a></li>
+                    <li><a href="/zfbz/other/1/">信息公示</a></li>
+                    <li><a href="/zfbz/info/189/">建设计划</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="innerbox innerback2_new">
+            <a class="link-box" href="/fangchan/">
+                <div class="title">房产交易</div>
+                <div class="showall">[查看全部]</div>
+            </a>
+            <div class="menu-box">
+                <ul>
+                    <li><a href="/pc/contract/no/">自助合同查询</a></li>
+                    <li><a href="/loupan/s/">新建商品房</a></li>
+                    <li><a href="javascript:void(0);" onclick="showScreen()">存量房交易</a></li>
+                    <li><a href="javascript:void(0);" onclick="showScreen()">房源发布</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="innerbox innerback3">
+            <a class="link-box" href="/zlgl/">
+                <div class="title">住房租赁</div>
+                <div class="showall">[查看全部]</div>
+            </a>
+            <div class="menu-box">
+                <ul>
+                    <li><a href="/zlgl/onlineFiling/">租赁合同备案</a></li>
+                    <li><a href="https://fsfc.fszj.foshan.gov.cn/zhzl/project/fswwwhtml/fszlkhWeb/page/enterpriseInformation.html" target="_blank">机构开业注册</a></li>
+                    <li><a href="https://fwjy.fszj.foshan.gov.cn/foshan/home/#/HOME_PAGE/PCT?orgType=RENT" target="_blank">开业企业公示</a></li>
+                    <li><a href="javascript:void(0);">租赁房源公示</a></li>
+                </ul>
+            </div>
+        </div>
+
+
+        <div class="innerbox innerback4">
+            <a class="link-box" href="/wygl/">
+                <div class="title">物业服务</div>
+                <div class="showall">[查看全部]</div>
+            </a>
+            <div class="menu-box">
+                <ul>
+                    <li><a href="/wygl/funds/query/">维修资金查询</a></li>
+                    <li><a href="/wygl/vote/">电子投票</a></li>
+                    <li><a href="/wygl/propertyMaintenanceFund/">维修资金公示</a></li>
+                    <li><a href="/wygl/committee-record/">业委会查询</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="black-screen" style="display: none" id="fcjy_tk">
+    <div class="title-box" id="box">
+        <div class="title">存量房交易系统
+            <div class="house-base-info-close">×</div>
+        </div>
+        <div class="link-img">
+            <a href="https://clfjy.fszj.foshan.gov.cn/cas/login/user" target="_blank"><img src="/static/images/foshan/sdqzjd.jpg"></a><a href="https://clfjy.fszj.foshan.gov.cn/web/serviceHall/index" target="_blank"><img src="/static/images/foshan/sdqgrd.jpg"></a>
+        </div>
+    </div>
+</div>
+<div class="foshan-fccs-footer">
+    <div class="con1">
+        <div class="inner">
+            <div class="aboutLink">
+                <div class="aboutLink-box">
+                    <div class="title">相关链接</div>
+                    <a title="中国住房和城乡建设部" href="https://www.mohurd.gov.cn/" target="_blank">中国住房和城乡建设部</a>
+                    <a title="广东省住房和城乡建设厅" href="http://zfcxjst.gd.gov.cn/" target="_blank">广东省住房和城乡建设厅</a>
+                    <a title="佛山市政府网" href="http://www.foshan.gov.cn/" target="_blank">佛山市政府网</a>
+                    <a title="佛山市住房和城乡建设局" href="http://fszj.foshan.gov.cn/" target="_blank">佛山市住房和城乡建设局</a>
+                    <a title="中国房地产信息网" href="http://www.crei.cn/" target="_blank">中国房地产信息网</a>
+                </div>
+            </div>
+        </div>
+        <div class="con2">
+            <div class="inner">
+                <div class="bot-menu-con">
+                    <div class="link-group">
+                    </div>
+                    <div class="bottom-info" style="margin-left: 100px;">
+                        <div class="txt-logo">
+                            <a href="http://bszs.conac.cn/sitename?method=show&id=0B564FF568EC32CCE053022819ACF0BE" target="_blank">
+                                <img id="sydw" src="/static/images/foshan/sydw-logo.png">
+                            </a>
+                        </div>
+                        <div class="txt-border"></div>
+                        <div class="txt-count">
+                            <p class="txt"><span>累计访问量：31257423</span></p>
+                            <p class="txt"><span>备案号：粤ICP备19156261号</span></p>
+                        </div>
+                        <div class="txt-border"></div>
+                        <div class="txt-info">
+                            <p class="txt"><span>主办单位：佛山市住房保障和房地产登记信息中心</span><span>主管单位：佛山市住房和城乡建设局</span></p>
+                            <p class="txt"><span>网站声明：未经书面协议和本中心书面许可，任何单位和个人禁止下载、打印、建立镜像</span></p>
+                        </div>
+                        <div style="clear: both"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/js/pc/user_hit.js?"></script>
+<script>
+    var _hmt = _hmt || [];
+    (function() {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?32aa516b4238516b837f9c90a5632b8c";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+    })();
+</script>
+
+<script src="/lib/jquery/jquery-1.9.2.min.js?"></script>
+
+<script src="/static/lib/layui/layui.js?20260130114629"></script>
+<script src="/static/js/common.js?20260130114629"></script>
+<script src="/static/js/act.js?20260130114629"></script>
+<script src="/static/js/foshan-echarts-map.js?20260130114629"></script>
+<script src="/static/js/animate.js?20260130114629"></script>
+
+<script>
+    $(function () {
+        filterRenderTable(0, 1);
+
+        $(".house-base-info-close").click(function(){
+            $("#fcjy_tk").hide();
+        })
+    });
+
+    $(".check-type .houseType1").mouseover(function () {
+        var areaId = $('#change_area li.cur')[0].value;
+        var houseType = $(this).attr('houseType');
+        filterRenderTable(areaId, houseType);
+    });
+
+    $("#change_area li").click(function () {
+        //获取当前元素的vaule
+        var areaId = $(this).attr("value");
+        getListTable(areaId);
+        var houseType = $('.check-type .typeCur').attr('houseType');
+        filterRenderTable(areaId, houseType);
+    });
+
+    function getListTable(areaId) {
+        $.ajax({
+            type:"post",
+            url:"/pc/ajaxGetBigIndexWaitStatusNewTable.do",
+            data:{
+                areaId:areaId,
+                ensureType:'租赁补贴',
+                limit:20
+            },
+            dataType:"json",
+            xhrFields: {
+                withCredentials: true
+            },
+            // 允许跨域
+            crossDomain: true == !(document.all),
+            success:function (result) {
+                display(result,1)
+            }
+        });
+        $.ajax({
+            type:"post",
+            url:"/pc/ajaxGetBigIndexWaitStatusNewTable.do",
+            data:{
+                areaId:areaId,
+                ensureType:'公租房',
+                limit:20
+            },
+            dataType:"json",
+            xhrFields: {
+                withCredentials: true
+            },
+            // 允许跨域
+            crossDomain: true == !(document.all),
+            success:function (result) {
+                display(result,2)
+            }
+        });
+    }
+    function display(list,id) {
+        var content = "";
+        if (list && list.length>0) {
+            for (var i = 0; i < list.length; i++) {
+                var item = list[i];
+                content+='<tr id=\"'
+                +item.areaId+"\" >"+
+                    "<td>"+item.areaName+"</td>"+
+                    "<td>"+item.streetName+"</td>"+
+                    "<td>"+item.applicant+"</td>"
+                content+="<td>"+item.stateStr+"</td>"+"</tr>"
+
+            }
+        }else {
+            $("#table-"+id).empty();
+        }
+        if (content!=''){
+            $("#table-"+id).html(content);
+        }
+
+    }
+
+    function filterRenderTable(areaId, houseType) {
+        // console.log('areaId: '+areaId+'|houseType: '+houseType);
+        var $tableDataDoms = $('.table-bottom table tbody tr');
+        $tableDataDoms.each(function (i, item) {
+            var area_id = $(item).attr('area_id');
+            var house_type = $(item).attr('house_type');
+            if (area_id == areaId && house_type == houseType) {
+                $(item).css("display", "table-row")
+            } else {
+                $(item).css("display", "none");
+            }
+        })
+    }
+
+    function showScreen(){
+        $("#fcjy_tk").show();
+    }
+
+</script>
+<script src="/js/pc/index.js?20260130114629"></script>
+
+</body>
+</html>
