@@ -53,11 +53,15 @@ def monitor_data():
     tbody = table.find('tbody')
     rows = tbody.find_all('tr')
 
+    # 查找数据日期
+    date_element = soup.find('div', class_='time')
+    website_date = date_element.text.strip().replace('数据', '') if date_element else 'N/A'
+
     # 解析数据
     data = {
         "监控时间": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "数据来源": "https://fsfc.fszj.foshan.gov.cn/",
-        "数据日期": "2026/01/29",
+        "数据日期": website_date,
         "商品住房成交数据": {}
     }
 
