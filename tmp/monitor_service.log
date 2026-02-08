@@ -1,0 +1,28 @@
+================================================================================
+🚀 佛山房产交易数据监控服务
+================================================================================
+⏰ 启动时间: 2026-02-08 23:18:38
+🌐 接口地址: http://0.0.0.0:5001
+📊 监控接口: http://0.0.0.0:5001/monitor
+🔍 健康检查: http://0.0.0.0:5001/health
+📄 最新数据: http://0.0.0.0:5001/latest
+📜 历史数据: http://0.0.0.0:5001/history
+================================================================================
+
+💡 定时调用方式：
+   使用外部定时服务（如 EasyCron）每天早上9点调用：
+   http://YOUR_DOMAIN:5001/monitor
+
+================================================================================
+
+ * Serving Flask app 'monitor_api'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://169.254.103.128:5001
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [08/Feb/2026 23:18:47] "GET /health HTTP/1.1" 200 -
+[2026-02-08 23:18:49] 收到监控请求...
+[2026-02-08 23:18:49] ✅ 监控完成！数据已保存: /workspace/projects/tmp/fangchan_data_2026-02-08.json
+127.0.0.1 - - [08/Feb/2026 23:18:49] "GET /monitor HTTP/1.1" 200 -
