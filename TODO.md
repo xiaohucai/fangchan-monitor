@@ -9,13 +9,9 @@
 
 ---
 
-## 🧪 测试外部访问
+## ⚠️ 测试结果
 
-**请在浏览器中访问以下地址：**
-
-```
-http://7vffq2795v.coze.site/monitor
-```
+访问 `http://7vffq2795v.coze.site/monitor` 返回401错误（需要授权）
 
 ---
 

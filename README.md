@@ -17,19 +17,27 @@
 
 ---
 
+## ⚠️ 当前问题
+
+访问 `http://7vffq2795v.coze.site/monitor` 返回401错误（需要授权）
+
+---
+
 ## 🔍 下一步操作
 
-### 第1步：测试外部访问
+### 第1步：配置访问权限
 
-**请在浏览器中访问以下地址：**
+在"部署"设置中，点击"更多配置"，查找：
 
-```
-http://7vffq2795v.coze.site/monitor
-```
+- 访问控制（Access Control）
+- 访问权限（Access Permissions）
+- 公共访问（Public Access）
+
+配置为允许公共访问。
 
 ### 第2步：配置EasyCron
 
-如果外部访问正常，配置EasyCron：
+配置访问权限后，配置EasyCron：
 
 1. 访问：https://www.easycron.com/
 2. 创建Cron任务：
