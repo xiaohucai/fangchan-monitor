@@ -1,0 +1,28 @@
+{
+  "name": "佛山房产交易数据每日监控",
+  "description": "每天早上9点自动监控佛山房产交易数据，生成Excel并上传到对象存储",
+  "schedule": {
+    "cron": "0 9 * * *",
+    "timezone": "Asia/Shanghai",
+    "enabled": true
+  },
+  "job": {
+    "command": "python3 /workspace/projects/run_monitor.py",
+    "working_directory": "/workspace/projects",
+    "timeout": 300,
+    "retry": {
+      "max_attempts": 3,
+      "delay": 60
+    }
+  },
+  "notifications": {
+    "on_success": true,
+    "on_failure": true,
+    "channels": []
+  },
+  "logging": {
+    "enabled": true,
+    "log_file": "/workspace/projects/tmp/scheduled_task.log",
+    "level": "INFO"
+  }
+}
