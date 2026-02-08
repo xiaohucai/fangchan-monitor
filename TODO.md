@@ -2,36 +2,34 @@
 
 ## ✅ 已完成
 
-- ✅ 监控服务已启动（进程ID：987，端口80）
+- ✅ 监控服务已部署到Coze
 - ✅ 域名已获取：`7vffq2795v.coze.site`
-- ✅ 服务端口已调整为80
-- ✅ 本地测试通过
+- ✅ API接口已生成：`https://7vffq2795v.coze.site/stream_run`
 
 ---
 
-## ⚠️ 当前问题
+## 📌 API信息
 
-访问 `http://7vffq2795v.coze.site/monitor` 返回401错误（需要授权）
+- **请求方法**：POST
+- **URL**：`https://7vffq2795v.coze.site/stream_run`
+- **需要API Token**：是
+- **Body params**：
+  - `text`：输入的文本内容（string，必填）
 
 ---
 
-## 🚀 下一步：部署服务
+## 🚀 下一步：获取API Token
 
-当前服务只在本地运行，需要部署到Coze平台。
-
-**在"部署"设置中，点击"开始部署"**
+**点击"管理 API Token"，查看或生成API Token**
 
 ---
 
 ## 📞 请告诉我
 
-**点击"开始部署"后，您看到了什么？**
-
-例如：
-- 部署进度如何？
-- 部署后出现了什么选项？
-- 需要配置什么？
+**点击"管理 API Token"后：**
+1. 是否有已存在的API Token？
+2. Token的值是什么？
 
 ---
 
-**部署完成后，应该可以配置访问权限并使用EasyCron自动监控！** 🎉
+**获取API Token后，立即配置EasyCron，实现每天早上9点自动监控！** 🎉
