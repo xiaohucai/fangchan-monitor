@@ -19,19 +19,23 @@
 
 ## 🔍 下一步操作
 
-### 第1步：配置端口映射
+### 第1步：测试外部访问
 
-在Coze的"部署"设置中，查找并配置：
+**请在浏览器中访问以下地址：**
 
-**查找以下选项之一：**
-- 端口配置（Port Configuration）
-- 端口映射（Port Mapping）
-- 路由配置（Routing）
+```
+http://7vffq2795v.coze.site/monitor
+```
 
-**配置规则：**
-- 外部端口：80 或 443
-- 内部端口：5001
-- 协议：HTTP
+### 第2步：配置EasyCron
+
+如果外部访问正常，配置EasyCron：
+
+1. 访问：https://www.easycron.com/
+2. 创建Cron任务：
+   - **Cron Expression**：`0 9 * * *`
+   - **URL**：`http://7vffq2795v.coze.site/monitor`
+   - **Method**：GET
 
 ---
 
