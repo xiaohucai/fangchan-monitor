@@ -1,175 +1,93 @@
-# 佛山房产交易数据监控系统
+# 佛山房产交易数据监控
 
-## 📊 项目简介
+## 🎯 最简单的自动监控方案
 
-自动监控佛山房产交易网签数据，生成Excel报表并上传到对象存储。
-
-**数据来源**：https://fsfc.fszj.foshan.gov.cn/
-
-**监控范围**：
-- 全市及五区（禅城、南海、顺德、三水、高明）
-- 商品住房的新建商品房和存量房
-- 成交套数和面积
+**即使您不上线，数据也会每天早上9点自动保存！**
 
 ---
 
-## 🚀 快速开始
+## 🚀 快速开始（3步）
 
-### 1. 手动执行监控
+### 1️⃣ 启动监控服务
 
 ```bash
 cd /workspace/projects
-python3 run_monitor.py
+./start_monitor.sh
 ```
 
-### 2. 验证配置
+或者：
 
 ```bash
-cd /workspace/projects
-python3 scripts/verify_scheduled_task.py
+python3 monitor_api.py
 ```
 
----
+### 2️⃣ 获取公网访问地址
 
-## ⏰ 定时监控
+在Coze项目中，查看"公网访问地址"或"域名"
 
-### 配置定时任务（Coze平台）
+例如：`https://xxx.coze.cn`
 
-已创建配置文件：`config/scheduled-task.json`
+### 3️⃣ 配置定时任务
 
-**执行时间**：每天早上9:00
-**Cron表达式**：`0 9 * * *`
-
-#### 在Coze中配置
-
-1. **打开您的Bot**
-   - 在Coze主页，找到并点击您的Bot
-
-2. **查找定时任务入口**
-   - 查找"自动化"（Automation）⚙️
-   - 或查找"触发器"（Triggers）
-   - 或在工作流（Workflow）中配置
-
-3. **添加定时任务**
-   - 任务名称：`佛山房产交易数据每日监控`
-   - 执行时间：每天 09:00
-   - 执行命令：`python3 /workspace/projects/run_monitor.py`
-   - 工作目录：`/workspace/projects`
-
-4. **保存并启用**
-
-详细配置指南请查看：
-- [Coze定时任务快速配置](docs/Coze定时任务快速配置.md)
-- [Coze定时任务配置指南](docs/Coze定时任务配置指南.md)
+1. 访问：https://www.easycron.com/（免费）
+2. 创建Cron任务：
+   - **Cron**: `0 9 * * *`
+   - **URL**: `https://xxx.coze.cn:5001/monitor`
+   - **Method**: GET
+3. 完成！
 
 ---
 
-## 📁 项目结构
+## ✅ 完成！
 
-```
-.
-├── config/                       # 配置目录
-│   ├── agent_llm_config.json    # Agent配置
-│   └── scheduled-task.json      # 定时任务配置
-├── docs/                         # 文档
-│   ├── 使用说明.md              # 使用文档
-│   ├── 定时监控配置指南.md      # 定时监控配置
-│   ├── 平台定时触发配置指南.md  # 平台定时触发配置
-│   ├── 自动化配置总结.md        # 自动化配置总结
-│   ├── 定时触发配置完成.md      # 配置完成说明
-│   └── 快速参考卡片.md          # 快速参考
-├── scripts/                      # 脚本目录
-│   ├── auto_monitor.py          # 核心监控脚本
-│   ├── verify_scheduled_task.py # 验证脚本
-│   └── ...
-├── src/                          # 源码目录
-│   ├── agents/                  # Agent代码
-│   ├── tools/                   # 工具定义
-│   └── storage/                 # 存储初始化
-├── tmp/                          # 临时文件
-│   ├── execution_records.json   # 执行记录
-│   ├── monitor.log              # 执行日志
-│   └── fangchan_data_*.xlsx     # Excel文件
-├── run_monitor.py                # 监控执行入口
-├── requirements.txt             # 依赖包
-└── README.md                    # 本文件
-```
+以后每天早上9点，数据会自动保存到 `tmp/` 目录。
 
 ---
 
-## 📊 数据存储
+## 📊 查看数据
 
-### 本地存储
-- **Excel文件**：`tmp/fangchan_data_YYYYMMDD.xlsx`
-- **执行记录**：`tmp/execution_records.json`
-- **执行日志**：`tmp/monitor.log`
-
-### 对象存储
-- **路径**：`fangchan/fangchan_data_YYYYMMDD_XXXXXX.xlsx`
-- **下载链接**：每次执行后生成（7天有效）
-
----
-
-## 🔍 查看结果
-
-### 查看执行记录
 ```bash
-cat /workspace/projects/tmp/execution_records.json
-```
+# 查看最新数据
+cat tmp/latest_fangchan_data.json
 
-### 查看最新日志
-```bash
-tail -20 /workspace/projects/tmp/monitor.log
-```
+# 查看历史数据
+cat tmp/fangchan_history.json
 
-### 查看最新Excel文件
-```bash
-ls -lht /workspace/projects/tmp/*.xlsx | head -5
+# 查看所有数据文件
+ls -lh tmp/fangchan_data_*.json
 ```
 
 ---
 
-## 📚 文档
+## 🌐 API接口
 
-| 文档 | 说明 |
+| 接口 | 说明 |
 |------|------|
-| [使用说明](docs/使用说明.md) | 详细的使用说明 |
-| [定时监控配置指南](docs/定时监控配置指南.md) | 定时监控配置说明 |
-| [平台定时触发配置指南](docs/平台定时触发配置指南.md) | 平台定时触发配置 |
-| [自动化配置总结](docs/自动化配置总结.md) | 自动化配置总结 |
-| [定时触发配置完成](docs/定时触发配置完成.md) | 配置完成说明 |
-| [快速参考卡片](docs/快速参考卡片.md) | 快速参考 |
+| `/monitor` | 执行监控并保存数据 |
+| `/latest` | 获取最新数据 |
+| `/history` | 获取历史数据 |
+| `/health` | 健康检查 |
 
 ---
 
-## ⚠️ 注意事项
+## 📚 详细文档
 
-1. **数据日期**：网站通常显示前一天的数据
-2. **下载链接**：7天后过期，请及时下载
-3. **网络要求**：确保网络连接稳定
-4. **磁盘空间**：定期清理旧的Excel文件
+- [最简单方案使用说明](docs/最简单方案使用说明.md)
+- [一键启动自动监控](docs/一键启动自动监控.md)
 
 ---
 
-## 🔧 故障排查
+## 💡 常见问题
 
-### 定时任务没有执行
-1. 检查任务是否启用
-2. 检查 Cron 表达式是否正确
-3. 查看执行日志：`tail -50 /workspace/projects/tmp/monitor.log`
+**Q: 需要每天手动操作吗？**
+A: 不需要！配置一次后自动运行。
 
-### 执行失败
-1. 查看错误日志：`tail -50 /workspace/projects/tmp/monitor.log`
-2. 检查网络连接：`ping fsfc.fszj.foshan.gov.cn`
-3. 重新运行验证脚本：`python3 scripts/verify_scheduled_task.py`
+**Q: 即使我不上线也能保存吗？**
+A: 是的！只要HTTP服务在运行，定时任务会自动执行。
 
----
-
-## 📞 支持
-
-如遇问题，请查看相关文档或查看执行日志定位问题。
+**Q: 数据会丢失吗？**
+A: 不会，数据保存在本地JSON文件中。
 
 ---
 
-**创建时间**：2026年2月8日
-**状态**：✅ 运行正常，等待启用定时任务
+**就是这么简单！** 🎉
