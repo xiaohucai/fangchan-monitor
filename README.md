@@ -33,25 +33,34 @@ python3 scripts/verify_scheduled_task.py
 
 ## ⏰ 定时监控
 
-### 配置定时任务
+### 配置定时任务（Coze平台）
 
 已创建配置文件：`config/scheduled-task.json`
 
 **执行时间**：每天早上9:00
 **Cron表达式**：`0 9 * * *`
 
-#### 通过平台 UI 配置
+#### 在Coze中配置
 
-1. 打开项目设置
-2. 找到"定时任务"配置
-3. 添加新的定时任务：
+1. **打开您的Bot**
+   - 在Coze主页，找到并点击您的Bot
+
+2. **查找定时任务入口**
+   - 查找"自动化"（Automation）⚙️
+   - 或查找"触发器"（Triggers）
+   - 或在工作流（Workflow）中配置
+
+3. **添加定时任务**
    - 任务名称：`佛山房产交易数据每日监控`
-   - Cron表达式：`0 9 * * *`
+   - 执行时间：每天 09:00
    - 执行命令：`python3 /workspace/projects/run_monitor.py`
    - 工作目录：`/workspace/projects`
-4. 启用并保存
 
-详细配置指南请查看：`docs/平台定时触发配置指南.md`
+4. **保存并启用**
+
+详细配置指南请查看：
+- [Coze定时任务快速配置](docs/Coze定时任务快速配置.md)
+- [Coze定时任务配置指南](docs/Coze定时任务配置指南.md)
 
 ---
 
