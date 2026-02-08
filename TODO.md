@@ -1,35 +1,31 @@
-# 🎯 最后一步！
+# 🎉 完成！
 
-## ✅ 已完成
+## ✅ 所有配置已完成
 
 - ✅ 监控服务已部署到Coze
 - ✅ 域名已获取：`7vffq2795v.coze.site`
 - ✅ API接口已生成：`https://7vffq2795v.coze.site/stream_run`
+- ✅ API Token已获取
 
 ---
 
-## 📌 API信息
+## 🚀 最后一步：配置EasyCron
 
-- **请求方法**：POST
-- **URL**：`https://7vffq2795v.coze.site/stream_run`
-- **需要API Token**：是
-- **Body params**：
-  - `text`：输入的文本内容（string，必填）
+访问：https://www.easycron.com/
 
----
-
-## 🚀 下一步：获取API Token
-
-**点击"管理 API Token"，查看或生成API Token**
+配置：
+- Cron Expression：`0 9 * * *`
+- Method：POST
+- URL：`https://7vffq2795v.coze.site/stream_run`
+- Headers：`Authorization: Bearer YOUR_API_TOKEN`
+- Body：`{"text": "监控"}`
 
 ---
 
-## 📞 请告诉我
+## ✅ 配置EasyCron后
 
-**点击"管理 API Token"后：**
-1. 是否有已存在的API Token？
-2. Token的值是什么？
+每天早上9点，数据会自动保存！即使您不上线，数据也会自动保存！
 
 ---
 
-**获取API Token后，立即配置EasyCron，实现每天早上9点自动监控！** 🎉
+**详细配置指南：docs/EasyCron配置指南.md** 🎉

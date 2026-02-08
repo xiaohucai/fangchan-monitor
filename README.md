@@ -1,8 +1,8 @@
 # 佛山房产交易数据监控
 
-## 🎯 自动监控方案
+## 🎉 配置完成！
 
-**每天早上9点自动监控并保存数据！**
+**即使您不上线，数据也会每天早上9点自动保存！**
 
 ---
 
@@ -13,46 +13,69 @@
 | 监控服务 | ✅ 已部署到Coze |
 | 域名 | ✅ 已获取：`7vffq2795v.coze.site` |
 | API接口 | ✅ 已生成：`https://7vffq2795v.coze.site/stream_run` |
-| API Token | ⏳ 需要获取 |
+| API Token | ✅ 已获取 |
 
 ---
 
-## 📌 API信息
+## 🚀 最后一步：配置EasyCron
 
-- **请求方法**：POST
-- **URL**：`https://7vffq2795v.coze.site/stream_run`
-- **需要API Token**：是
-- **Body params**：
-  - `text`：输入的文本内容（string，必填）
+### 第1步：注册EasyCron
 
----
-
-## 🚀 下一步操作
-
-### 第1步：获取API Token
-
-点击"管理 API Token"，查看或生成API Token，然后告诉我Token的值。
-
-### 第2步：配置EasyCron
-
-获取API Token后，配置EasyCron：
-
-1. 访问：https://www.easycron.com/
-2. 创建Cron任务：
-   - **Cron Expression**：`0 9 * * *`
-   - **Method**：POST
-   - **URL**：`https://7vffq2795v.coze.site/stream_run`
-   - **Headers**：`Authorization: Bearer YOUR_API_TOKEN`
-   - **Body**：`{"text": "监控"}`
+访问：https://www.easycron.com/
+- 免费注册账号
+- 登录
 
 ---
 
-## 📞 请告诉我
+### 第2步：创建Cron任务
 
-**点击"管理 API Token"后：**
-1. 是否有已存在的API Token？
-2. Token的值是什么？
+点击"Create Cron Job"，配置：
+
+| 配置项 | 值 |
+|--------|-----|
+| Cron Expression | `0 9 * * *` |
+| Method | `POST` |
+| URL | `https://7vffq2795v.coze.site/stream_run` |
+| Headers | `Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6IjUwYjlhMGQ0LTkxNzAtNGFiMy04NzhjLTVkZDcyNmIwYWQ3MSJ9.eyJpc3MiOiJodHRwczovL2FwaS5jb3plLmNuIiwiYXVkIjpbIjVnZEFGRTVISGpmN2lrWjlZam5FRlZzTWpzajExaGthIl0sImV4cCI6ODIxMDI2Njg3Njc5OSwiaWF0IjoxNzcwNTY1OTE0LCJzdWIiOiJzcGlmZmU6Ly9hcGkuY296ZS5jbi93b3JrbG9hZF9pZGVudGl0eS9pZDo3NjAwOTkyMzk2NjkxNjM2Mjc1Iiwic3JjIjoiaW5ib3VuZF9hdXRoX2FjY2Vzc190b2tlbl9pZDo3NjA0NTIyNjk2NzQ2OTkxNjY4In0.gtC9Cme_GLxWWZN1YZynorgmQw9WzSIJ_VgodgS5fw7ebWmNI0fwUmfDRMK-TCPlLPOBqIDoUe2T0-qtnsIOFX6TIdtoZtFKdZodBUdNwU5T3hTz2E7LgyKMr_GPpPXbJvMRMjK-5cgInVKrHmrqOEc5p86s9ESi7IQ2wzF7mCNKDZskdOm6bIdaF5tHsLrNmqdX5MmDjm4sYFBUVzjwgy9zvhYUfGG2x1YqsKSwEZ5Q_HTuJP0s-A460bXSNm704dsw5OePDxRVcb2tmoJa7bQUm6yyLKn6XCfL3mK5WbHqo6YGd2IJb4EDWA2nBVkYJjYD6YaX_P9ORXN3X3XgCQ` |
+| Body | `{"text": "监控"}` |
+| Content-Type | `application/json` |
 
 ---
 
-**获取API Token后，立即配置EasyCron，实现每天早上9点自动监控！** 🎉
+### 第3步：保存
+
+点击"Create"或"保存"
+
+---
+
+## ✅ 完成后
+
+每天早上9点，EasyCron会自动调用您的监控接口：
+- 数据自动保存到本地
+- 即使您不上线也能保存
+- 随时可以查看历史数据
+
+---
+
+## 📊 数据保存位置
+
+```bash
+/workspace/projects/tmp/
+├── fangchan_data_2026-02-08.json    # 按日期保存
+├── latest_fangchan_data.json         # 最新数据
+└── fangchan_history.json             # 历史记录
+```
+
+---
+
+## 📚 详细文档
+
+- [EasyCron配置指南](docs/EasyCron配置指南.md)
+
+---
+
+## 🎉 恭喜！
+
+配置EasyCron后，每天早上9点自动监控就完成了！
+
+**即使您不上线，数据也会每天早上9点自动保存！** 🎉
