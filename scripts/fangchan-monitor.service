@@ -1,0 +1,13 @@
+[Unit]
+Description=佛山房产交易数据自动监控服务
+After=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/workspace/projects
+ExecStart=/usr/bin/python3 /workspace/projects/scripts/auto_monitor.py
+Restart=no
+
+[Install]
+WantedBy=multi-user.target
