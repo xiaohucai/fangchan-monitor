@@ -1,0 +1,74 @@
+name: 佛山房产交易数据监控
+
+on:
+  schedule:
+    # 每天早上9点运行（北京时间9点 = UTC时间1点）
+    - cron: '0 1 * * *'
+  workflow_dispatch: # 允许手动触发
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+      
+      - name: 设置Python环境
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      
+      - name: 安装依赖
+        run: |
+          pip install requests beautifulsoup4 openpyxl
+      
+      - name: 运行监控脚本
+        id: monitor
+        run: |
+          python3 scripts/simple_monitor.py > monitor_output.json
+          
+          # 显示结果
+          cat monitor_output.json
+      
+      - name: 检查监控结果
+        run: |
+          if ! grep -q '"success": true' monitor_output.json; then
+            echo "❌ 监控失败！"
+            cat monitor_output.json
+            exit 1
+          fi
+          echo "✅ 监控成功！"
+      
+      - name: 生成Excel报告
+        run: |
+          python3 scripts/generate_excel.py monitor_output.json
+      
+      - name: 创建数据归档目录
+        run: |
+          mkdir -p data-archive
+          cp monitor_output.json data-archive/fangchan_data_$(date +%Y-%m-%d).json
+          cp fangchan_data_*.xlsx data-archive/ 2>/dev/null || true
+      
+      - name: 提交到GitHub仓库
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          
+          git add data-archive/
+          
+          # 检查是否有更改
+          if git diff --staged --quiet; then
+            echo "没有新的数据需要提交"
+          else
+            git commit -m "Auto: 房产交易数据 $(date +%Y-%m-%d)"
+            git push
+            echo "✅ 数据已提交到GitHub仓库"
+          fi
+      
+      - name: 上传Excel文件作为Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: fangchan-report-${{ github.run_number }}
+          path: fangchan_data_*.xlsx
+          retention-days: 90
