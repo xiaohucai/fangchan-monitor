@@ -386,7 +386,7 @@ wheels = [
 
 [[package]]
 name = "coze-coding-dev-sdk"
-version = "0.5.9"
+version = "0.5.19"
 source = { registry = "https://mirrors.aliyun.com/pypi/simple/" }
 dependencies = [
     { name = "alembic" },
@@ -394,32 +394,41 @@ dependencies = [
     { name = "click" },
     { name = "coze-coding-utils" },
     { name = "cozeloop" },
+    { name = "cssutils" },
     { name = "httpx" },
     { name = "langchain-core" },
     { name = "langchain-openai" },
     { name = "langgraph" },
     { name = "langgraph-checkpoint-postgres" },
+    { name = "markdown" },
     { name = "psycopg", extra = ["binary"] },
     { name = "psycopg-pool" },
     { name = "pydantic" },
+    { name = "python-docx" },
+    { name = "reportlab" },
     { name = "requests" },
     { name = "rich" },
     { name = "sqlacodegen" },
     { name = "sqlalchemy" },
     { name = "supabase" },
+    { name = "unidecode" },
 ]
-sdist = { url = "https://mirrors.aliyun.com/pypi/packages/a4/00/420218b45f23d0db9badd7b53ca0001344c07bb23c8b6aa4fe994ba5853c/coze_coding_dev_sdk-0.5.9.tar.gz", hash = "sha256:b5f88613a58327a0398453be8bcf5177f05bfd394525562a7e99523c2b8c9f49" }
+sdist = { url = "https://mirrors.aliyun.com/pypi/packages/6a/14/6e1c64256038b45dde451c8240706bd29e807c10e8670a2a7692f51e803c/coze_coding_dev_sdk-0.5.19.tar.gz", hash = "sha256:1f6142ae0953df9c8904b78c63ec0a070c3d74a5401bc728ca403a8ee76f6c36" }
 wheels = [
-    { url = "https://mirrors.aliyun.com/pypi/packages/9e/4a/3dae06aaa90d9046c5b4159175345669e5656bfd61be948eb0cda7b6b991/coze_coding_dev_sdk-0.5.9-py3-none-any.whl", hash = "sha256:60c562d42b1428467f73c11a8aed83b6c5de8c0e41b0f2577d1db18990cb07a8" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/12/4b/8815b5c0a728ee05c760234e48d958e4b29f5302c2cd335f7779df25991d/coze_coding_dev_sdk-0.5.19-py3-none-any.whl", hash = "sha256:27476bde081267178cb4e602d8e1055f8e86fc64d686968aba86c277e2ea32fc" },
 ]
 
 [[package]]
 name = "coze-coding-utils"
-version = "0.2.4"
+version = "0.2.8"
 source = { registry = "https://mirrors.aliyun.com/pypi/simple/" }
-sdist = { url = "https://mirrors.aliyun.com/pypi/packages/de/fa/3494688988e655ac49287594850b0f657a1459d89932cd73bcfd964170bb/coze_coding_utils-0.2.4.tar.gz", hash = "sha256:a42296c9fbe7c416ed625b5978eeccc6e1119e83a9d3a22c33cea97a39aa1f79" }
+dependencies = [
+    { name = "psycopg2-binary" },
+    { name = "sqlalchemy" },
+]
+sdist = { url = "https://mirrors.aliyun.com/pypi/packages/5f/18/241ed27c827d0edc18765ad0e62d2922e2787c63dec3dbc0a37c0dd747ea/coze_coding_utils-0.2.8.tar.gz", hash = "sha256:3aadf17975be046c5bde18732cb6a0cb956ff6124746af3fefe214787fb2618b" }
 wheels = [
-    { url = "https://mirrors.aliyun.com/pypi/packages/38/2f/746332737b4d68a2d098ed3c3cee763329bcb348038c3d893e992e97bf1c/coze_coding_utils-0.2.4-py3-none-any.whl", hash = "sha256:d4a1be4836d25ab682ac171ef2672367c398917a1e5b9d76bfacb559d42df390" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/44/d3/3dd67badde9219c0ccccbab5625ab24b3a76e3f1ca9bc9c0caf5d447af27/coze_coding_utils-0.2.8-py3-none-any.whl", hash = "sha256:6e49bf2bdc2f2b85c1a37c7eaa4f1d80b843638ba691da15a7e3e982225e6f09" },
 ]
 
 [[package]]
@@ -515,6 +524,19 @@ wheels = [
 ]
 
 [[package]]
+name = "cssutils"
+version = "2.15.0"
+source = { registry = "https://mirrors.aliyun.com/pypi/simple/" }
+dependencies = [
+    { name = "encutils" },
+    { name = "more-itertools" },
+]
+sdist = { url = "https://mirrors.aliyun.com/pypi/packages/01/00/7e89107ea389e952eea73b1b90ac6633e15a519c4a518ee90bb93a2f83dc/cssutils-2.15.0.tar.gz", hash = "sha256:e9739237f3915037dacba787c4b58f280e3ec5d9864953e185bf23d40ff7d021" }
+wheels = [
+    { url = "https://mirrors.aliyun.com/pypi/packages/01/bf/5669e08a6f53e0d4b4648a989e77163ad36d4718195319c8c5af08ded654/cssutils-2.15.0-py3-none-any.whl", hash = "sha256:207faa466810a1aef109261673f2458356d0839ddedaebc0ee553376290fb6a9" },
+]
+
+[[package]]
 name = "dbus-python"
 version = "1.3.2"
 source = { registry = "https://mirrors.aliyun.com/pypi/simple/" }
@@ -563,6 +585,18 @@ dependencies = [
 sdist = { url = "https://mirrors.aliyun.com/pypi/packages/1f/14/ff03d906fcea82088bd6636355b69d12ff91787f511ad615285accaba0e3/docx2python-3.5.0.tar.gz", hash = "sha256:2a9e8d3b0ecc21e0165ffb2e0cec70f75305853eb37db0f73ed9feb1e963f0c4" }
 wheels = [
     { url = "https://mirrors.aliyun.com/pypi/packages/4e/7f/a461b8e4bb47e2a1f4b63de2e64aa106df8eaba725930842ea6b6feb90d1/docx2python-3.5.0-py3-none-any.whl", hash = "sha256:2374116bfcf824fc131b995d80883ae80036e5b2412c9d4512e79f343a514f21" },
+]
+
+[[package]]
+name = "encutils"
+version = "1.0.0"
+source = { registry = "https://mirrors.aliyun.com/pypi/simple/" }
+dependencies = [
+    { name = "chardet" },
+]
+sdist = { url = "https://mirrors.aliyun.com/pypi/packages/86/24/15d0f368875e53fb02bf7475e8a8c9aec36dee5a3dcb23efc77f585f9eb6/encutils-1.0.0.tar.gz", hash = "sha256:38eca5af18cebabd8be43c17f14c9d3fbba83cc5f7ac8e3ab1c86e24c4b2b91a" }
+wheels = [
+    { url = "https://mirrors.aliyun.com/pypi/packages/28/cb/27d1c167d7b6607316c0c4ec5869b256104eb2c9607f76ef2ffa10806d3e/encutils-1.0.0-py3-none-any.whl", hash = "sha256:605297da19a23d1b2da7d3b9bd75513acc979e9facf03aa7ec7ba04b5f567a79" },
 ]
 
 [[package]]
@@ -1168,6 +1202,15 @@ dependencies = [
 sdist = { url = "https://mirrors.aliyun.com/pypi/packages/9e/38/bd5b78a920a64d708fe6bc8e0a2c075e1389d53bef8413725c63ba041535/mako-1.3.10.tar.gz", hash = "sha256:99579a6f39583fa7e5630a28c3c1f440e4e97a414b80372649c0ce338da2ea28" }
 wheels = [
     { url = "https://mirrors.aliyun.com/pypi/packages/87/fb/99f81ac72ae23375f22b7afdb7642aba97c00a713c217124420147681a2f/mako-1.3.10-py3-none-any.whl", hash = "sha256:baef24a52fc4fc514a0887ac600f9f1cff3d82c61d4d700a1fa84d597b88db59" },
+]
+
+[[package]]
+name = "markdown"
+version = "3.10.2"
+source = { registry = "https://mirrors.aliyun.com/pypi/simple/" }
+sdist = { url = "https://mirrors.aliyun.com/pypi/packages/2b/f4/69fa6ed85ae003c2378ffa8f6d2e3234662abd02c10d216c0ba96081a238/markdown-3.10.2.tar.gz", hash = "sha256:994d51325d25ad8aa7ce4ebaec003febcce822c3f8c911e3b17c52f7f589f950" }
+wheels = [
+    { url = "https://mirrors.aliyun.com/pypi/packages/de/1f/77fa3081e4f66ca3576c896ae5d31c3002ac6607f9747d2e3aa49227e464/markdown-3.10.2-py3-none-any.whl", hash = "sha256:e91464b71ae3ee7afd3017d9f358ef0baf158fd9a298db92f1d4761133824c36" },
 ]
 
 [[package]]
@@ -1940,8 +1983,8 @@ requires-dist = [
     { name = "charset-normalizer", specifier = "==3.4.4" },
     { name = "click", specifier = "==8.3.1" },
     { name = "coverage", specifier = "==7.13.1" },
-    { name = "coze-coding-dev-sdk", specifier = "==0.5.9" },
-    { name = "coze-coding-utils", specifier = "==0.2.4" },
+    { name = "coze-coding-dev-sdk", specifier = ">=0.5.9" },
+    { name = "coze-coding-utils", specifier = ">=0.2.4" },
     { name = "coze-workload-identity", specifier = "==0.1.4" },
     { name = "cozeloop", specifier = "==0.1.21" },
     { name = "cryptography", specifier = "==46.0.3" },
@@ -2619,6 +2662,19 @@ wheels = [
 ]
 
 [[package]]
+name = "python-docx"
+version = "1.2.0"
+source = { registry = "https://mirrors.aliyun.com/pypi/simple/" }
+dependencies = [
+    { name = "lxml" },
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://mirrors.aliyun.com/pypi/packages/a9/f7/eddfe33871520adab45aaa1a71f0402a2252050c14c7e3009446c8f4701c/python_docx-1.2.0.tar.gz", hash = "sha256:7bc9d7b7d8a69c9c02ca09216118c86552704edc23bac179283f2e38f86220ce" }
+wheels = [
+    { url = "https://mirrors.aliyun.com/pypi/packages/d0/00/1e03a4989fa5795da308cd774f05b704ace555a70f9bf9d3be057b680bcf/python_docx-1.2.0-py3-none-any.whl", hash = "sha256:3fd478f3250fbbbfd3b94fe1e985955737c145627498896a8a6bf81f4baf66c7" },
+]
+
+[[package]]
 name = "python-dotenv"
 version = "1.2.1"
 source = { registry = "https://mirrors.aliyun.com/pypi/simple/" }
@@ -2797,6 +2853,19 @@ wheels = [
     { url = "https://mirrors.aliyun.com/pypi/packages/e3/0d/3a6cfa9ae99606afb612d8fb7a66b245a9d5ff0f29bb347c8a30b6ad561b/regex-2026.1.15-cp314-cp314t-win32.whl", hash = "sha256:e90b8db97f6f2c97eb045b51a6b2c5ed69cedd8392459e0642d4199b94fabd7e" },
     { url = "https://mirrors.aliyun.com/pypi/packages/5b/b2/297293bb0742fd06b8d8e2572db41a855cdf1cae0bf009b1cb74fe07e196/regex-2026.1.15-cp314-cp314t-win_amd64.whl", hash = "sha256:5ef19071f4ac9f0834793af85bd04a920b4407715624e40cb7a0631a11137cdf" },
     { url = "https://mirrors.aliyun.com/pypi/packages/95/e4/a3b9480c78cf8ee86626cb06f8d931d74d775897d44201ccb813097ae697/regex-2026.1.15-cp314-cp314t-win_arm64.whl", hash = "sha256:ca89c5e596fc05b015f27561b3793dc2fa0917ea0d7507eebb448efd35274a70" },
+]
+
+[[package]]
+name = "reportlab"
+version = "5.0.0"
+source = { registry = "https://mirrors.aliyun.com/pypi/simple/" }
+dependencies = [
+    { name = "charset-normalizer" },
+    { name = "pillow" },
+]
+sdist = { url = "https://mirrors.aliyun.com/pypi/packages/41/d6/4b7b0cf56880eb96533e607967be6a939e344675601e033d113a0bfa1f4e/reportlab-5.0.0.tar.gz", hash = "sha256:e4494a0c6623ae213bb856fba523171b2b54a7bf629fda02d5e525a7b899a784" }
+wheels = [
+    { url = "https://mirrors.aliyun.com/pypi/packages/a3/07/70085c17a369605f15e301d10ab902115019b1126c7253d964afc230c7d6/reportlab-5.0.0-py3-none-any.whl", hash = "sha256:9d5a3affa84919e1111ede580031266a570e93b1ce388219621347965ff1d93c" },
 ]
 
 [[package]]
@@ -3294,6 +3363,15 @@ dependencies = [
 sdist = { url = "https://mirrors.aliyun.com/pypi/packages/8b/2e/c14812d3d4d9cd1773c6be938f89e5735a1f11a9f184ac3639b93cef35d5/tzlocal-5.3.1.tar.gz", hash = "sha256:cceffc7edecefea1f595541dbd6e990cb1ea3d19bf01b2809f362a03dd7921fd" }
 wheels = [
     { url = "https://mirrors.aliyun.com/pypi/packages/c2/14/e2a54fabd4f08cd7af1c07030603c3356b74da07f7cc056e600436edfa17/tzlocal-5.3.1-py3-none-any.whl", hash = "sha256:eb1a66c3ef5847adf7a834f1be0800581b683b5608e74f86ecbcef8ab91bb85d" },
+]
+
+[[package]]
+name = "unidecode"
+version = "1.4.0"
+source = { registry = "https://mirrors.aliyun.com/pypi/simple/" }
+sdist = { url = "https://mirrors.aliyun.com/pypi/packages/94/7d/a8a765761bbc0c836e397a2e48d498305a865b70a8600fd7a942e85dcf63/Unidecode-1.4.0.tar.gz", hash = "sha256:ce35985008338b676573023acc382d62c264f307c8f7963733405add37ea2b23" }
+wheels = [
+    { url = "https://mirrors.aliyun.com/pypi/packages/8f/b7/559f59d57d18b44c6d1250d2eeaa676e028b9c527431f5d0736478a73ba1/Unidecode-1.4.0-py3-none-any.whl", hash = "sha256:c3c7606c27503ad8d501270406e345ddb480a7b5f38827eafe4fa82a137f0021" },
 ]
 
 [[package]]
