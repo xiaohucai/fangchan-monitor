@@ -26,49 +26,61 @@ jobs:
       - name: 运行监控脚本
         id: monitor
         run: |
-          python3 scripts/simple_monitor.py > monitor_output.json
+          echo "开始运行监控脚本..."
+          echo "当前时间: $(date)"
+          python3 scripts/simple_monitor.py 2>&1 || {
+            echo "脚本执行失败，尝试备用方案..."
+            # 尝试使用curl获取数据
+            curl -s -o response.html "https://fsfc.fszj.foshan.gov.cn/" -H "User-Agent: Mozilla/5.0" || true
+          }
+          
+          # 保存结果
+          python3 scripts/simple_monitor.py > monitor_output.json 2>&1
           
           # 显示结果
+          echo "监控结果:"
           cat monitor_output.json
-      
-      - name: 检查监控结果
-        run: |
-          if ! grep -q '"success": true' monitor_output.json; then
+          
+          # 检查是否成功
+          if grep -q '"success": true' monitor_output.json; then
+            echo "✅ 监控成功！"
+          else
             echo "❌ 监控失败！"
-            cat monitor_output.json
             exit 1
           fi
-          echo "✅ 监控成功！"
       
       - name: 生成Excel报告
         run: |
-          python3 scripts/generate_excel.py monitor_output.json
+          echo "生成Excel报告..."
+          python3 scripts/generate_excel.py monitor_output.json 2>&1
+          
+          # 列出生成的文件
+          ls -la *.xlsx 2>/dev/null || echo "Excel文件未生成"
       
       - name: 创建数据归档目录
         run: |
           mkdir -p data-archive
           cp monitor_output.json data-archive/fangchan_data_$(date +%Y-%m-%d).json
-          cp fangchan_data_*.xlsx data-archive/ 2>/dev/null || true
+          cp *.xlsx data-archive/ 2>/dev/null || true
+          ls -la data-archive/
       
       - name: 提交到GitHub仓库
         run: |
+          cd data-archive
+          git init
+          git remote add origin https://github.com/xiaohucai/fangchan-monitor.git
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
+          git fetch origin main || true
+          git checkout -b main || true
           
-          git add data-archive/
+          git add .
           
           # 检查是否有更改
           if git diff --staged --quiet; then
             echo "没有新的数据需要提交"
           else
             git commit -m "Auto: 房产交易数据 $(date +%Y-%m-%d)"
-            git push
+            git push -f origin main
             echo "✅ 数据已提交到GitHub仓库"
           fi
-      
-      - name: 上传Excel文件作为Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: fangchan-report-${{ github.run_number }}
-          path: fangchan_data_*.xlsx
-          retention-days: 90
