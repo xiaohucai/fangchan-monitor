@@ -1,3 +1,6 @@
+#!/bin/bash
+set -eo pipefail
+
 # 初始化目录
 if [ "$COZE_PROJECT_ENV" = "DEV" ]; then
   if [ ! -d "${COZE_WORKSPACE_PATH}/assets" ]; then
@@ -5,10 +8,16 @@ if [ "$COZE_PROJECT_ENV" = "DEV" ]; then
   fi
 fi
 
-# 安装Python三方包依赖
-pip install -r requirements.txt
-
-pip install -U "coze-coding-dev-sdk>=0.5.0,<1.0"
-pip install -U "coze-coding-utils>=0.1.11,<1.0"
-
-# 安装系统依赖
+# uv 安装依赖
+if [ -n "$PIP_TARGET" ]; then
+  echo "[setup] Deploy mode (uv): installing to PIP_TARGET=$PIP_TARGET"
+  uv export --frozen --no-hashes --no-dev | uv pip install --no-cache --target "$PIP_TARGET" -r -
+else
+  echo "[setup] Devbox mode (uv): installing to .venv"
+  if [ -f "uv.lock" ]; then
+    uv sync --frozen || uv sync
+  else
+    uv sync
+  fi
+  touch .venv/.uv_ready
+fi
